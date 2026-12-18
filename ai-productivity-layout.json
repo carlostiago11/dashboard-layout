@@ -1,0 +1,635 @@
+{
+  "$schema_note": "Layout/design system extraído do AI Productivity Dashboard (img2html). Use como base para gerar novos dashboards no mesmo estilo de vidro azul-escuro.",
+  "meta": {
+    "name": "ai-productivity-glass",
+    "version": "1.0.0",
+    "source": "ai-productivity/ (index.html, assets/styles.css, assets/app.js)",
+    "stack": "HTML + CSS + JS puro, sem build e sem framework",
+    "files": {
+      "index.html": "só markup: sem <style>, sem <script> inline, sem style=\"…\"",
+      "assets/styles.css": "tokens em :root + componentes",
+      "assets/app.js": "escala do palco + interações",
+      "assets/scene.jpg": "fundo da cena (opcional)"
+    }
+  },
+  "stage": {
+    "description": "Palco fixo escalado para caber na janela (1 unidade = 1 px do design).",
+    "presets": {
+      "retrato_original": {
+        "width": 1536,
+        "height": 2080
+      },
+      "noc_tv": {
+        "width": 1920,
+        "height": 1080
+      },
+      "desktop": {
+        "width": 1536,
+        "height": 864
+      }
+    },
+    "scaling": {
+      "cssVar": "--s",
+      "formula": "Math.min(innerWidth / W, innerHeight / H)",
+      "css": ".stage { position:absolute; left:50%; top:50%; width:W; height:H; transform:translate(-50%,-50%) scale(var(--s)); overflow:hidden }"
+    },
+    "bodyBackground": "#0a1022"
+  },
+  "scene": {
+    "layers": [
+      {
+        "id": "scene",
+        "type": "image",
+        "src": "assets/scene.jpg",
+        "fit": "cover",
+        "note": "cena desfocada; sem imagem use o gradiente de fallback"
+      },
+      {
+        "id": "scene-fallback",
+        "type": "css",
+        "value": "radial-gradient(120% 80% at 70% 10%, #3a4f8f 0%, #141f45 45%, #070c1f 100%)"
+      },
+      {
+        "id": "vignette",
+        "type": "css",
+        "value": "radial-gradient(120% 70% at 50% 45%, rgba(10,16,40,0) 40%, rgba(6,10,26,0.55) 100%), linear-gradient(180deg, rgba(255,170,110,0.06), rgba(8,14,34,0.25))"
+      }
+    ]
+  },
+  "tokens": {
+    "color": {
+      "ink": "#eef4ff",
+      "ink-2": "#b9c7e3",
+      "ink-3": "#8193b6",
+      "line": "rgba(150, 195, 255, 0.18)",
+      "line-strong": "rgba(170, 215, 255, 0.34)",
+      "glass": "rgba(14, 30, 66, 0.42)",
+      "glass-card": "rgba(22, 44, 92, 0.42)",
+      "glass-hi": "rgba(120, 180, 255, 0.10)",
+      "hover": "rgba(120, 170, 255, 0.09)",
+      "blue": "#3d8bff",
+      "cyan": "#46d3ff",
+      "violet": "#7d63ff",
+      "green": "#34d399",
+      "amber": "#fbbf4a",
+      "pink": "#f472b6",
+      "red": "#f43f5e"
+    },
+    "semantic": {
+      "accent": "cyan",
+      "primary": "blue",
+      "success": "green",
+      "warning": "amber",
+      "danger": "red",
+      "highlight": "violet"
+    },
+    "iconBadgeTints": {
+      "blue": {
+        "bg": "rgba(61,139,255,0.22)",
+        "fg": "#7fb2ff"
+      },
+      "cyan": {
+        "bg": "rgba(70,211,255,0.18)",
+        "fg": "#46d3ff"
+      },
+      "amber": {
+        "bg": "rgba(251,191,74,0.18)",
+        "fg": "#fbbf4a"
+      },
+      "green": {
+        "bg": "rgba(52,211,153,0.18)",
+        "fg": "#34d399"
+      },
+      "red": {
+        "bg": "rgba(244,63,94,0.18)",
+        "fg": "#fb7185"
+      }
+    },
+    "typography": {
+      "fontFamily": "\"Inter\", \"Plus Jakarta Sans\", system-ui, sans-serif",
+      "googleFonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+      "smoothing": "-webkit-font-smoothing: antialiased",
+      "scale": {
+        "body": {
+          "size": 13.5,
+          "weight": 400,
+          "lineHeight": 1.4
+        },
+        "rowTitle": {
+          "size": 13.5,
+          "weight": 600
+        },
+        "secondary": {
+          "size": 11.5,
+          "weight": 400,
+          "color": "ink-3"
+        },
+        "label": {
+          "size": 12,
+          "weight": 400,
+          "color": "ink-2"
+        },
+        "tiny": {
+          "size": 11,
+          "weight": 400,
+          "color": "ink-3",
+          "note": "mínimo absoluto"
+        },
+        "nav": {
+          "size": 13.5,
+          "weight": 500
+        },
+        "cardTitle": {
+          "size": 17,
+          "weight": 600,
+          "letterSpacing": "-0.01em"
+        },
+        "brandTitle": {
+          "size": 19,
+          "weight": 600
+        },
+        "kpi": {
+          "size": 28,
+          "weight": 600
+        },
+        "heroTitle": {
+          "size": 40,
+          "weight": 700,
+          "letterSpacing": "-0.02em"
+        },
+        "clock": {
+          "size": 64,
+          "weight": 300,
+          "letterSpacing": "-0.03em",
+          "textShadow": "0 0 30px rgba(120,190,255,0.35)"
+        }
+      },
+      "rules": [
+        "Corpo 13–14.5 px; secundário nunca abaixo de 11 px",
+        "Título de card 17–20 px; números de KPI 22–28 px",
+        "Só o número destaque da página pode passar de 28 px (até 64 px)",
+        "Use font-variant-numeric: tabular-nums em horários, timers e valores"
+      ]
+    },
+    "radius": {
+      "panel": 30,
+      "card": 16,
+      "tile": 12,
+      "nav": 12,
+      "button": 11,
+      "input": 14,
+      "badge": 9,
+      "pill": 999
+    },
+    "spacing": {
+      "panelOuterMargin": "38–50 px (16 px em telas de NOC)",
+      "gridGap": 20,
+      "cardPadding": "18px 20px",
+      "cardHeadGap": 10,
+      "cardHeadMarginBottom": 14
+    },
+    "sizes": {
+      "listRow": "44–64 px",
+      "compactRow": 40,
+      "button": "30–38 px",
+      "input": 48,
+      "iconBadge": 30,
+      "icon": 18,
+      "iconSmall": 14,
+      "avatar": "28–40 px (logo 64, assistente 92)"
+    },
+    "shadow": {
+      "panel": "0 0 0 1px rgba(70,211,255,0.10), 0 0 40px rgba(70,180,255,0.22), inset 0 1px 0 rgba(255,255,255,0.25), inset 0 0 60px rgba(70,160,255,0.10), 0 40px 90px rgba(0,0,0,0.45)",
+      "card": "inset 0 1px 0 rgba(255,255,255,0.12), 0 10px 30px rgba(0,8,30,0.25)",
+      "glowBlue": "0 0 18px rgba(61,139,255,0.35)",
+      "glowCyan": "0 0 14px rgba(70,211,255,0.6)",
+      "dotHalo": "0 0 0 3px rgba(10,24,56,0.9), 0 0 10px currentColor"
+    },
+    "motion": {
+      "fast": "0.2s",
+      "panelTilt": "0.9s cubic-bezier(0.2, 0.7, 0.2, 1)",
+      "ring": "stroke-dashoffset 1s linear",
+      "pulse": "1.6s ease-in-out infinite"
+    }
+  },
+  "materials": {
+    "panelGlass": {
+      "background": "linear-gradient(160deg, rgba(90,150,255,0.16), rgba(20,40,90,0) 40%), var(--glass)",
+      "backdropFilter": "blur(22px) saturate(1.3)",
+      "border": "1px solid rgba(160,215,255,0.42)",
+      "borderRadius": "var(--r-panel)",
+      "boxShadow": "shadow.panel",
+      "sheen": "linear-gradient(115deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 70%, rgba(120,200,255,0.07) 100%)"
+    },
+    "cardGlass": {
+      "background": "linear-gradient(170deg, rgba(60,110,200,0.20), rgba(18,36,80,0.30)), var(--glass-card)",
+      "border": "1px solid var(--line-strong)",
+      "borderRadius": "var(--r-card)",
+      "boxShadow": "shadow.card"
+    },
+    "activeGradient": "linear-gradient(90deg, rgba(61,139,255,0.55), rgba(61,139,255,0.18))",
+    "primaryGradient": "linear-gradient(135deg, #8b6dff, #5b4bff)",
+    "sendGradient": "linear-gradient(135deg, #4aa3ff, #2f6dff)"
+  },
+  "effects": {
+    "tilt3d": {
+      "enabled": true,
+      "transform": "perspective(2200px) rotateY(9.5deg) rotateX(1deg)",
+      "transformOrigin": "0% 50%",
+      "hover": "perspective(2200px) rotateY(0deg) rotateX(0deg)",
+      "note": "Desligue em telas operacionais (NOC/TV). Com tilt, alargue o painel ~10% para compensar a perspectiva."
+    }
+  },
+  "components": {
+    "panel": {
+      "class": "panel",
+      "material": "panelGlass",
+      "children": "position:absolute em todos os filhos diretos"
+    },
+    "card": {
+      "class": "card",
+      "material": "cardGlass",
+      "padding": "18px 20px",
+      "slots": [
+        "card-head",
+        "body",
+        "card-foot?"
+      ]
+    },
+    "cardHead": {
+      "class": "card-head",
+      "layout": "flex, align-items:center, gap:10px",
+      "slots": {
+        "icon": "card-ic (badge 30×30, raio 9, borda rgba(255,255,255,0.14))",
+        "title": "h3 cardTitle",
+        "meta": "p.card-meta secondary",
+        "count": "span.card-count à direita (margin-left:auto)"
+      }
+    },
+    "cardFoot": {
+      "class": "card-foot",
+      "layout": "absolute, bottom 18px, border-top var(--line), padding-top 12px",
+      "text": "12px ink-3 com <b> em ink"
+    },
+    "brand": {
+      "slots": [
+        "logo 64×64 raio 18 com glow",
+        "title brandTitle",
+        "subtitle 12px ink-3 com separadores · em ciano"
+      ]
+    },
+    "navItem": {
+      "class": "nav-item",
+      "height": 46,
+      "padding": "0 14px",
+      "radius": 12,
+      "gap": 12,
+      "states": {
+        "default": {
+          "color": "ink-2",
+          "icon": "ink-3"
+        },
+        "hover": {
+          "background": "rgba(120,170,255,0.10)",
+          "color": "ink"
+        },
+        "active": {
+          "background": "materials.activeGradient",
+          "border": "rgba(140,195,255,0.45)",
+          "color": "#fff",
+          "boxShadow": "glowBlue + inset 0 1px 0 rgba(255,255,255,0.2)"
+        }
+      }
+    },
+    "buttonPrimary": {
+      "class": "btn-primary",
+      "height": 38,
+      "radius": 11,
+      "background": "materials.primaryGradient",
+      "border": "1px solid rgba(200,185,255,0.5)",
+      "shadow": "0 8px 22px rgba(110,80,255,0.45)",
+      "hover": "translateY(-1px) + sombra maior"
+    },
+    "iconButtonRound": {
+      "size": 34,
+      "radius": "50%",
+      "background": "rgba(70,211,255,0.15)",
+      "border": "1px solid rgba(70,211,255,0.5)",
+      "color": "cyan",
+      "hover": "scale(1.06)"
+    },
+    "input": {
+      "class": "as-form",
+      "height": 48,
+      "radius": 14,
+      "background": "rgba(8,20,50,0.45)",
+      "border": "var(--line-strong)",
+      "focus": "border rgba(70,211,255,0.7) + 0 0 0 3px rgba(70,211,255,0.15)",
+      "sendButton": "36×36 raio 10, sendGradient"
+    },
+    "checkbox": {
+      "class": "chk",
+      "box": "18×18 raio 5, borda 1.5px ink-3",
+      "checked": "fundo blue + glow + check branco",
+      "variant_round_green": "chk-green (círculo, fundo green)",
+      "checkedText": "line-through + ink-3"
+    },
+    "radio": {
+      "class": "radio",
+      "ring": "18×18 borda 1.5px",
+      "checked": "borda cyan + ponto cyan central"
+    },
+    "statusDot": {
+      "size": 10,
+      "shadow": "shadow.dotHalo",
+      "colors": [
+        "amber",
+        "blue",
+        "cyan",
+        "green",
+        "violet",
+        "pink",
+        "red"
+      ]
+    },
+    "timeline": {
+      "rowHeight": 61,
+      "columns": [
+        "time 40px 12.5px tabular",
+        "dot",
+        "title + subtitle",
+        "chevron"
+      ],
+      "verticalLine": "x=63px, 1px var(--line)",
+      "hover": "fundo hover + chevron desliza 2px"
+    },
+    "listRowAccent": {
+      "padding": "11px 10px",
+      "borderLeft": "2px solid rgba(70,211,255,0.6)",
+      "background": "rgba(255,255,255,0.03)",
+      "gap": 9
+    },
+    "numberedRow": {
+      "height": 50,
+      "number": "círculo 22px, fundo rgba(61,139,255,0.35)",
+      "divider": "1px var(--line)"
+    },
+    "progressRow": {
+      "height": 64,
+      "grid": "1fr 96px 180px 14px",
+      "bar": {
+        "height": 6,
+        "track": "rgba(150,190,255,0.14)",
+        "fill": "linear-gradient(90deg, #2bbf8c, #46e3b0)",
+        "glow": "0 0 8px rgba(52,211,153,0.5)"
+      }
+    },
+    "ringGauge": {
+      "svgViewBox": "0 0 120 120",
+      "radius": 52,
+      "strokeWidth": 8,
+      "track": "rgba(150,190,255,0.15)",
+      "bar": "blue ou cyan com drop-shadow",
+      "rotation": "-90deg",
+      "dasharray": "2πr",
+      "center": "valor kpi + legenda tiny"
+    },
+    "barChart": {
+      "type": "SVG rects",
+      "barWidth": 10,
+      "radius": 2,
+      "fill": "rgba(61,139,255,0.7)",
+      "highlight": "cyan com glow"
+    },
+    "legendList": {
+      "rowHeight": 40,
+      "marker": "quadrado 10px raio 3",
+      "value": "à direita, peso 600",
+      "divider": "border-top var(--line)"
+    },
+    "pill": {
+      "height": "30–38 px",
+      "radius": "pill",
+      "background": "rgba(255,255,255,0.03)",
+      "border": "var(--line)",
+      "active": "fundo rgba(61,139,255,0.22) + borda rgba(140,195,255,0.5)"
+    },
+    "heroCard": {
+      "padding": 0,
+      "art": "SVG/imagem de fundo cobrindo o card",
+      "shade": "gradiente escuro da esquerda para legibilidade",
+      "copy": "absolute left 34 top 34"
+    },
+    "clock": {
+      "align": "right",
+      "date": "15px ink-2 500",
+      "time": "clock token",
+      "ampm": "26px 400"
+    },
+    "assistantBar": {
+      "layout": "flex center gap 24",
+      "avatar": "92×92 raio 26",
+      "copy": "título + texto + bullets com ponto cyan",
+      "input": "input à direita, alinhado embaixo"
+    }
+  },
+  "icons": {
+    "method": "sprite <svg><symbol id=\"i-*\"> inline no index.html, usado com <svg><use href=\"#i-*\"/></svg>",
+    "style": {
+      "stroke": "currentColor",
+      "strokeWidth": 1.6,
+      "linecap": "round",
+      "linejoin": "round",
+      "fill": "none",
+      "size": 18
+    },
+    "set": [
+      "home",
+      "plan",
+      "tasks",
+      "calendar",
+      "focus",
+      "habits",
+      "analytics",
+      "settings",
+      "sparkle",
+      "star",
+      "clock",
+      "chevron",
+      "check",
+      "drop",
+      "plus",
+      "send",
+      "play",
+      "pause",
+      "coffee",
+      "moon",
+      "book",
+      "chart",
+      "sun",
+      "cloud",
+      "rain",
+      "robot"
+    ]
+  },
+  "layout": {
+    "description": "Template de referência no palco 1536×2080 (posições relativas ao painel). Use como modelo de grade: sidebar + coluna 1 larga + colunas 2 e 3.",
+    "panel": {
+      "left": 157,
+      "top": 213,
+      "width": 1480,
+      "height": 1834
+    },
+    "columns": {
+      "sidebar": {
+        "x": 22,
+        "w": 156
+      },
+      "col1": {
+        "x": 196,
+        "w": 457
+      },
+      "col2": {
+        "x": 673,
+        "w": 381
+      },
+      "col3": {
+        "x": 1074,
+        "w": 366
+      },
+      "gap": 20
+    },
+    "regions": [
+      {
+        "id": "brand",
+        "component": "brand",
+        "x": 34,
+        "y": 40
+      },
+      {
+        "id": "sidebar",
+        "component": "navItem[]",
+        "x": 22,
+        "y": 170,
+        "w": 156,
+        "items": 8
+      },
+      {
+        "id": "hero",
+        "component": "heroCard",
+        "x": 196,
+        "y": 170,
+        "w": 858,
+        "h": 354
+      },
+      {
+        "id": "clock",
+        "component": "clock",
+        "x": 1074,
+        "y": 132,
+        "w": 366
+      },
+      {
+        "id": "weather",
+        "component": "card",
+        "x": 1074,
+        "y": 304,
+        "w": 366,
+        "h": 220
+      },
+      {
+        "id": "plan",
+        "component": "card + timeline",
+        "x": 196,
+        "y": 566,
+        "w": 457,
+        "h": 560,
+        "rows": 7
+      },
+      {
+        "id": "meetings",
+        "component": "card + listRowAccent",
+        "x": 673,
+        "y": 566,
+        "w": 381,
+        "h": 350,
+        "rows": 3
+      },
+      {
+        "id": "priorities",
+        "component": "card + numberedRow + radio",
+        "x": 1074,
+        "y": 566,
+        "w": 366,
+        "h": 304,
+        "rows": 4
+      },
+      {
+        "id": "focus",
+        "component": "card + ringGauge + pill[]",
+        "x": 673,
+        "y": 936,
+        "w": 381,
+        "h": 288
+      },
+      {
+        "id": "tasks",
+        "component": "card + checkbox[]",
+        "x": 1074,
+        "y": 890,
+        "w": 366,
+        "h": 272,
+        "rows": 4
+      },
+      {
+        "id": "habits",
+        "component": "card + progressRow",
+        "x": 26,
+        "y": 1146,
+        "w": 627,
+        "h": 436,
+        "rows": 5
+      },
+      {
+        "id": "hydration",
+        "component": "card",
+        "x": 673,
+        "y": 1244,
+        "w": 381,
+        "h": 338
+      },
+      {
+        "id": "weekly",
+        "component": "card + barChart + ringGauge + legendList",
+        "x": 1074,
+        "y": 1182,
+        "w": 366,
+        "h": 400
+      },
+      {
+        "id": "assistant",
+        "component": "assistantBar",
+        "x": 26,
+        "y": 1602,
+        "w": 1414,
+        "h": 200
+      }
+    ]
+  },
+  "interactions": [
+    "hover em linhas, itens de menu e botões (transição 0.2s)",
+    "checkboxes e radios funcionais com estado riscado",
+    "timer com play/pause e anel animado",
+    "relógio e data ao vivo (setInterval 10s); ?static congela para screenshots",
+    "inputs reais com foco em ciano",
+    "painel inclinado endireita no hover (se tilt ativo)"
+  ],
+  "rules": [
+    "Texto e controles sempre em HTML, nunca dentro de imagem",
+    "Cor só para status, destaque e séries de dados; o resto é vidro + ink",
+    "Todo filho do painel com position:absolute e coordenadas do palco",
+    "Encha o espaço com mais linhas do mesmo padrão antes de criar blocos novos (máx. 7 linhas por lista)",
+    "Ícones num único estilo de traço",
+    "Sem bibliotecas de gráfico: SVG puro"
+  ]
+}
